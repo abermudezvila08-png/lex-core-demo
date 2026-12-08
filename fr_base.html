@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>LEX CORE · France | Démonstration VTS</title>
+<style>
+:root{--bg:#08090d;--panel:#11141c;--panel2:#171b25;--gold:#d4af37;--orange:#f97316;--ink:#f3efe5;--muted:#a4a8b2;--line:#34313a;--green:#7bc99b;--red:#ff7272}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#242033 0,transparent 38%),var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px clamp(16px,4vw,48px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;gap:12px;align-items:center}.sig{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:22px}
+h1{font-size:clamp(20px,4vw,30px);margin:0;color:var(--gold);letter-spacing:.03em}small,.muted{color:var(--muted)}
+select,button,input{font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 13px}
+button{cursor:pointer}button.primary{background:linear-gradient(120deg,var(--orange),var(--gold));color:#15110a;border:0;font-weight:750}
+main{max-width:1100px;margin:auto;padding:24px clamp(14px,3vw,32px) 60px}
+.banner{border:1px solid #6e5b27;background:#211d12;border-radius:16px;padding:13px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.pill{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 9px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:linear-gradient(160deg,var(--panel),#0d1017);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}
+.card h2{margin:0 0 8px;color:var(--gold);font-size:19px}.card h3{margin:0 0 6px;font-size:16px}
+.searchrow{display:flex;gap:8px}.searchrow input{flex:1;min-width:0}
+.result{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#0b0e14}
+.ref{font:12px ui-monospace,monospace;color:var(--orange)}
+a{color:#f3c95a;text-decoration:none}a:hover{text-decoration:underline}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.list{display:grid;gap:10px}.law{padding:12px;border:1px solid var(--line);border-radius:13px;background:#0c0f15}
+footer{margin-top:20px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:16px}
+#expired{display:none;position:fixed;inset:0;background:#08090df2;z-index:10;place-items:center;padding:22px}
+.expbox{max-width:520px;text-align:center;background:var(--panel);border:1px solid var(--red);border-radius:20px;padding:28px}
+#app[aria-hidden=true]{filter:blur(5px);pointer-events:none;user-select:none}
+@media(max-width:760px){.grid{grid-template-columns:1fr}header{align-items:flex-start}.searchrow{flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="sig">L</div><div><h1>LEX CORE · FRANCE</h1><small>VERBUM Tech Solution · environnement de démonstration</small></div></div>
+ <label><span class="muted" id="langLabel">Langue</span> <select id="lang"><option value="fr">Français</option><option value="es">Español</option><option value="en">English</option></select></label>
+</header>
+<div id="app">
+<main>
+ <div class="banner"><div><strong id="trialTitle">Accès de démonstration limité</strong><div class="muted" id="trialText">Version d'évaluation · expire le 7 janvier 2027</div></div><span class="pill" id="trialCount">30 jours maximum</span></div>
+ <section class="card" style="margin-bottom:16px">
+  <h2 id="introTitle">Un exemple de recherche juridique traçable</h2>
+  <p id="introText">Posez une question en langage courant. La démonstration associe la question à des références juridiques françaises et à leurs sources officielles. Elle ne remplace pas une recherche juridique complète ni l'avis d'un professionnel qualifié.</p>
+ </section>
+ <div class="grid">
+  <section class="card">
+   <h2 id="searchTitle">Recherche guidée</h2>
+   <p class="muted" id="searchHelp">Essayez : « liberté du salarié », « discrimination » ou « contrat de travail ».</p>
+   <div class="searchrow"><input id="q" autocomplete="off" placeholder="Saisir une question ou un thème"><button class="primary" id="go">Rechercher</button></div>
+   <div id="results" aria-live="polite"></div>
+  </section>
+  <section class="card">
+   <h2 id="constitutionTitle">Constitution française</h2>
+   <div class="law"><div class="ref">CONSTITUTION DU 4 OCTOBRE 1958 · ARTICLE 1</div><p id="constSummary">La France est une République indivisible, laïque, démocratique et sociale. Elle assure l'égalité devant la loi de tous les citoyens.</p><a href="https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000571356" target="_blank" rel="noopener">Légifrance · texte officiel ↗</a></div>
+   <div class="actions"><span class="pill">Source officielle</span><span class="pill">Texte consolidé</span></div>
+  </section>
+ </div>
+ <section class="card" style="margin-top:16px">
+  <h2 id="laborTitle">Code du travail · références de démonstration</h2>
+  <div class="list">
+   <article class="law"><div class="ref">ARTICLE L1121-1</div><h3 id="l1121title">Droits et libertés dans l'entreprise</h3><p id="l1121text">Les restrictions aux droits et libertés doivent être justifiées par la nature de la tâche et proportionnées au but recherché.</p><a href="https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006072050" target="_blank" rel="noopener" id="l1121link">Consulter le Code du travail officiel ↗</a></article>
+   <article class="law"><div class="ref">ARTICLE L1132-1</div><h3 id="l1132title">Non-discrimination</h3><p id="l1132text">Le texte encadre les discriminations interdites dans le recrutement, la formation, la rémunération et la relation de travail.</p><a href="https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006072050" target="_blank" rel="noopener">Consulter le Code du travail officiel ↗</a></article>
+   <article class="law"><div class="ref">ARTICLE L1221-1</div><h3 id="l1221title">Formation du contrat de travail</h3><p id="l1221text">Le contrat de travail relève des règles du droit commun et peut être établi selon la forme choisie par les parties.</p><a href="https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006072050/LEGISCTA000006177850" target="_blank" rel="noopener">Consulter la section officielle ↗</a></article>
+  </div>
+ </section>
+ <section class="card" style="margin-top:16px">
+  <h2 id="workflowTitle">Méthode LEX CORE illustrée</h2>
+  <div class="grid">
+   <div><span class="pill">01 · QUESTION</span><p id="w1">Formuler une question ou un besoin.</p></div>
+   <div><span class="pill">02 · SOURCE</span><p id="w2">Identifier le texte officiel et l'article pertinent.</p></div>
+   <div><span class="pill">03 · CONTRÔLE</span><p id="w3">Vérifier la version, la date d'effet et le contexte.</p></div>
+   <div><span class="pill">04 · TRACE</span><p id="w4">Conserver la référence et signaler les limites de l'analyse.</p></div>
+  </div>
+ </section>
+ <footer>
+  <p id="disclaimer"><strong>Limites :</strong> démonstration pédagogique, sans connexion à un moteur juridique, sans base complète embarquée et sans conseil juridique. Les résumés sont indicatifs. Toujours vérifier la version applicable sur Légifrance.</p>
+  <p>VERBUM Tech Solution · LEX CORE · France demo · <span id="expFooter">Expiration : 07/01/2027</span></p>
+ </footer>
+</main>
+</div>
+<div id="expired"><div class="expbox"><div class="sig" style="margin:0 auto 14px">L</div><h2 id="expiredTitle">Période de démonstration terminée</h2><p id="expiredText">Cette démonstration n'est plus disponible. Contactez VERBUM Tech Solution pour demander un accès autorisé à une version actualisée.</p><small>LEX CORE · VTS</small></div></div>
+<script>
+(()=>{const E="FR_EXPIRY_ISO",D=new Date(E),now=new Date(),days=Math.max(0,Math.ceil((D-now)/864e5)),expStr=D.toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit",year:"numeric"}),L={fr:{trialTitle:"Accès de démonstration limité",trialText:"Version d'évaluation · expire le "+expStr,expFooter:"Expiration : "+expStr,trialCount:days+" jours restants au maximum",introTitle:"Un exemple de recherche juridique traçable",introText:"Posez une question en langage courant. La démonstration associe la question à des références juridiques françaises et à leurs sources officielles. Elle ne remplace pas une recherche juridique complète ni l'avis d'un professionnel qualifié.",searchTitle:"Recherche guidée",searchHelp:"Essayez : « liberté du salarié », « discrimination » ou « contrat de travail ».",placeholder:"Saisir une question ou un thème",go:"Rechercher",constitutionTitle:"Constitution française",constSummary:"La France est une République indivisible, laïque, démocratique et sociale. Elle assure l'égalité devant la loi de tous les citoyens.",laborTitle:"Code du travail · références de démonstration",l1121title:"Droits et libertés dans l'entreprise",l1121text:"Les restrictions aux droits et libertés doivent être justifiées par la nature de la tâche et proportionnées au but recherché.",l1132title:"Non-discrimination",l1132text:"Le texte encadre les discriminations interdites dans le recrutement, la formation, la rémunération et la relation de travail.",l1221title:"Formation du contrat de travail",l1221text:"Le contrat de travail relève des règles du droit commun et peut être établi selon la forme choisie par les parties.",workflowTitle:"Méthode LEX CORE illustrée",w1:"Formuler une question ou un besoin.",w2:"Identifier le texte officiel et l'article pertinent.",w3:"Vérifier la version, la date d'effet et le contexte.",w4:"Conserver la référence et signaler les limites de l'analyse.",disclaimer:"Limites : démonstration pédagogique, sans connexion à un moteur juridique, sans base complète embarquée et sans conseil juridique. Les résumés sont indicatifs. Toujours vérifier la version applicable sur Légifrance.",expiredTitle:"Période de démonstration terminée",expiredText:"Cette démonstration n'est plus disponible. Contactez VERBUM Tech Solution pour demander un accès autorisé à une version actualisée."},es:{trialTitle:"Acceso de demostración limitado",trialText:"Versión de evaluación · vence el "+expStr,expFooter:"Vence: "+expStr,trialCount:days+" días restantes como máximo",introTitle:"Ejemplo de búsqueda jurídica trazable",introText:"Formula una pregunta en lenguaje corriente. La demostración relaciona la pregunta con referencias jurídicas francesas y sus fuentes oficiales. No sustituye una investigación jurídica completa ni el criterio de un profesional cualificado.",searchTitle:"Búsqueda guiada",searchHelp:"Prueba: «libertad del trabajador», «discriminación» o «contrato de trabajo».",placeholder:"Escribe una pregunta o tema",go:"Buscar",constitutionTitle:"Constitución francesa",constSummary:"Francia es una República indivisible, laica, democrática y social. Garantiza la igualdad ante la ley de todos los ciudadanos.",laborTitle:"Código de Trabajo · referencias de demostración",l1121title:"Derechos y libertades en la empresa",l1121text:"Las restricciones a derechos y libertades deben justificarse por la naturaleza de la tarea y ser proporcionales al objetivo perseguido.",l1132title:"No discriminación",l1132text:"El artículo regula la prohibición de discriminación en la contratación, formación, remuneración y relación laboral.",l1221title:"Formación del contrato de trabajo",l1221text:"El contrato de trabajo se rige por las normas del derecho común y puede adoptar la forma elegida por las partes.",workflowTitle:"Método LEX CORE ilustrado",w1:"Formular una pregunta o necesidad.",w2:"Identificar el texto oficial y el artículo pertinente.",w3:"Comprobar versión, fecha de vigencia y contexto.",w4:"Conservar la referencia y señalar los límites del análisis.",disclaimer:"Límites: demostración educativa, sin conexión a un motor jurídico, sin base de datos completa integrada y sin asesoramiento jurídico. Los resúmenes son orientativos. Verifica siempre la versión aplicable en Légifrance.",expiredTitle:"Período de demostración terminado",expiredText:"Esta demostración ya no está disponible. Contacta con VERBUM Tech Solution para solicitar acceso autorizado a una versión actualizada."},en:{trialTitle:"Limited demonstration access",trialText:"Evaluation version · expires "+expStr,expFooter:"Expires: "+expStr,trialCount:days+" days remaining at most",introTitle:"An example of traceable legal research",introText:"Ask a question in everyday language. This demonstration connects it to French legal references and official sources. It does not replace full legal research or advice from a qualified professional.",searchTitle:"Guided search",searchHelp:"Try: “employee freedoms”, “discrimination” or “employment contract”.",placeholder:"Enter a question or topic",go:"Search",constitutionTitle:"French Constitution",constSummary:"France is an indivisible, secular, democratic and social Republic. It guarantees equality before the law for all citizens.",laborTitle:"Labour Code · demonstration references",l1121title:"Rights and freedoms at work",l1121text:"Restrictions on rights and freedoms must be justified by the nature of the task and proportionate to the intended purpose.",l1132title:"Non-discrimination",l1132text:"The article addresses prohibited discrimination in recruitment, training, pay and employment relationships.",l1221title:"Formation of the employment contract",l1221text:"Employment contracts are governed by ordinary contract law and may take the form chosen by the parties.",workflowTitle:"Illustrated LEX CORE method",w1:"Formulate a question or need.",w2:"Identify the official text and relevant article.",w3:"Check the version, effective date and context.",w4:"Keep the reference and state the limits of the analysis.",disclaimer:"Limitations: educational demonstration, no connection to a legal engine, no complete embedded legal database and no legal advice. Summaries are indicative. Always verify the applicable version on Légifrance.",expiredTitle:"Demonstration period ended",expiredText:"This demonstration is no longer available. Contact VERBUM Tech Solution to request authorized access to an updated version."}};
+const $=id=>document.getElementById(id);function setLang(k){let x=L[k]||L.fr;Object.keys(x).forEach(id=>{let el=$(id);if(el){if(id==="placeholder")el.placeholder=x[id];else el.textContent=x[id]}});$("lang").value=k;document.documentElement.lang=k}
+const data=[{keys:["liberté","liberte","freedom","liberty","libertad","salarié","salarie","employee","trabajador"],code:"L1121-1",title:{fr:"Droits et libertés dans l'entreprise",es:"Derechos y libertades en la empresa",en:"Rights and freedoms at work"},desc:{fr:"Une restriction doit être justifiée par la tâche et proportionnée au but recherché.",es:"Una restricción debe justificarse por la tarea y ser proporcional al objetivo.",en:"A restriction must be justified by the task and proportionate to its purpose."},url:"https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006072050"},{keys:["discrimination","discriminación","discrimination","recrutement","recruitment","contratación"],code:"L1132-1",title:{fr:"Principe de non-discrimination",es:"Principio de no discriminación",en:"Non-discrimination principle"},desc:{fr:"Référence relative aux discriminations interdites dans l'emploi.",es:"Referencia sobre las discriminaciones prohibidas en el empleo.",en:"Reference concerning prohibited discrimination in employment."},url:"https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006072050"},{keys:["contrat","contract","contrato","travail","employment","trabajo"],code:"L1221-1",title:{fr:"Formation du contrat de travail",es:"Formación del contrato de trabajo",en:"Formation of the employment contract"},desc:{fr:"Le contrat relève des règles du droit commun et de la forme convenue par les parties.",es:"El contrato se rige por el derecho común y la forma acordada por las partes.",en:"The contract follows ordinary law and the form agreed by the parties."},url:"https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006072050/LEGISCTA000006177850"}];
+function search(){let q=$("q").value.toLowerCase().trim(),k=$("lang").value,found=data.filter(x=>x.keys.some(w=>q.includes(w)));if(!q)found=[];let box=$("results");box.innerHTML="";if(!found.length){box.innerHTML='<div class="result"><strong>'+(k==="es"?"No se encontró una coincidencia en el índice de demostración.":k==="en"?"No match found in the demonstration index.":"Aucune correspondance dans l'index de démonstration.")+'</strong><p class="muted">'+(k==="es"?"Prueba con libertad, discriminación o contrato.":k==="en"?"Try freedoms, discrimination or contract.":"Essayez liberté, discrimination ou contrat.")+'</p></div>';return}found.forEach(x=>{let d=document.createElement("div");d.className="result";d.innerHTML='<div class="ref">CODE DU TRAVAIL · '+x.code+'</div><h3>'+x.title[k]+'</h3><p>'+x.desc[k]+'</p><a target="_blank" rel="noopener" href="'+x.url+'">Légifrance · '+(k==="es"?"fuente oficial ↗":k==="en"?"official source ↗":"source officielle ↗")+'</a>';box.appendChild(d)})}
+$("lang").addEventListener("change",e=>{setLang(e.target.value);search()});$("go").addEventListener("click",search);$("q").addEventListener("keydown",e=>{if(e.key==="Enter")search()});setLang("fr");
+if(now>D){$("app").setAttribute("aria-hidden","true");$("expired").style.display="grid"}else{$("app").setAttribute("aria-hidden","false")}
+})();
+</script>
+</body></html>

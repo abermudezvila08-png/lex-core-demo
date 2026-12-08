@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>LEX CORE · Philippines | VTS Demonstration</title>
+<style>
+:root{--bg:#08090d;--panel:#11141c;--panel2:#171b25;--gold:#d4af37;--orange:#f97316;--ink:#f3efe5;--muted:#a4a8b2;--line:#34313a;--green:#7bc99b;--red:#ff7272}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#242033 0,transparent 38%),var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px clamp(16px,4vw,48px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;gap:12px;align-items:center}.sig{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:22px}
+h1{font-size:clamp(20px,4vw,30px);margin:0;color:var(--gold);letter-spacing:.03em}small,.muted{color:var(--muted)}
+select,button,input{font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 13px}
+button{cursor:pointer}button.primary{background:linear-gradient(120deg,var(--orange),var(--gold));color:#15110a;border:0;font-weight:750}
+main{max-width:1100px;margin:auto;padding:24px clamp(14px,3vw,32px) 60px}
+.banner{border:1px solid #6e5b27;background:#211d12;border-radius:16px;padding:13px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.pill{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 9px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:linear-gradient(160deg,var(--panel),#0d1017);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}
+.card h2{margin:0 0 8px;color:var(--gold);font-size:19px}.card h3{margin:0 0 6px;font-size:16px}
+.searchrow{display:flex;gap:8px}.searchrow input{flex:1;min-width:0}
+.result{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#0b0e14}
+.ref{font:12px ui-monospace,monospace;color:var(--orange)}
+a{color:#f3c95a;text-decoration:none}a:hover{text-decoration:underline}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.list{display:grid;gap:10px}.law{padding:12px;border:1px solid var(--line);border-radius:13px;background:#0c0f15}
+footer{margin-top:20px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:16px}
+#expired{display:none;position:fixed;inset:0;background:#08090df2;z-index:10;place-items:center;padding:22px}
+.expbox{max-width:520px;text-align:center;background:var(--panel);border:1px solid var(--red);border-radius:20px;padding:28px}
+#app[aria-hidden=true]{filter:blur(5px);pointer-events:none;user-select:none}
+@media(max-width:760px){.grid{grid-template-columns:1fr}header{align-items:flex-start}.searchrow{flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="sig">L</div><div><h1>LEX CORE · PHILIPPINES</h1><small>VERBUM Tech Solution · demonstration environment</small></div></div>
+</header>
+<div id="app">
+<main>
+ <div class="banner"><div><strong id="trialTitle">Limited demonstration access</strong><div class="muted" id="trialText">Evaluation copy · expiry set when delivered</div></div><span class="pill" id="trialCount">Set on delivery</span></div>
+ <section class="card" style="margin-bottom:16px">
+  <h2 id="introTitle">An example of traceable legal research</h2>
+  <p id="introText">Ask a question in everyday language. This demonstration connects it to Philippine legal references and their official sources. It does not replace full legal research or advice from a qualified professional.</p>
+ </section>
+ <div class="grid">
+  <section class="card">
+   <h2 id="searchTitle">Guided search</h2>
+   <p class="muted" id="searchHelp">Try: “due process”, “security of tenure” or “wages”.</p>
+   <div class="searchrow"><input id="q" autocomplete="off" placeholder="Enter a question or topic"><button class="primary" id="go">Search</button></div>
+   <div id="results" aria-live="polite"></div>
+  </section>
+  <section class="card">
+   <h2 id="constitutionTitle">1987 Constitution of the Philippines</h2>
+   <div class="law"><div class="ref">ARTICLE III · SECTION 1</div><h3 id="constTitle1">Due process and equal protection</h3><p id="constText1">No person shall be deprived of life, liberty, or property without due process of law, nor shall any person be denied the equal protection of the laws.</p><a href="https://www.officialgazette.gov.ph/constitutions/1987-constitution/" target="_blank" rel="noopener">Official Gazette · full text ↗</a></div>
+   <div class="law" style="margin-top:10px"><div class="ref">ARTICLE XIII · SECTION 3</div><h3 id="constTitle2">Protection to labor</h3><p id="constText2">The State shall afford full protection to labor, local and overseas, organized and unorganized, and promote full employment and equality of employment opportunities for all.</p><a href="https://www.officialgazette.gov.ph/constitutions/1987-constitution/" target="_blank" rel="noopener">Official Gazette · full text ↗</a></div>
+   <div class="actions"><span class="pill">Official source</span><span class="pill">Full text</span></div>
+  </section>
+ </div>
+ <section class="card" style="margin-top:16px">
+  <h2 id="laborTitle">Labor Code (PD 442) · demonstration references</h2>
+  <div class="list">
+   <article class="law"><div class="ref">LABOR CODE (PD 442) · ARTICLE 3</div><h3 id="l3title">Declaration of policy</h3><p id="l3text">The State shall afford protection to labor, promote full employment, ensure equal work opportunities regardless of sex, race or creed and regulate the relations between workers and employers.</p><a href="https://lawphil.net/statutes/presdecd/pd1974/pd_442_1974.html" target="_blank" rel="noopener">LawPhil · full text ↗</a></article>
+   <article class="law"><div class="ref">LABOR CODE (PD 442) · ARTICLE 279</div><h3 id="l279title">Security of tenure</h3><p id="l279text">An employment relationship having been entered into, the employer may terminate the same for a just cause or upon authorization of law.</p><a href="https://lawphil.net/statutes/presdecd/pd1974/pd_442_1974.html" target="_blank" rel="noopener">LawPhil · full text ↗</a></article>
+   <article class="law"><div class="ref">LABOR CODE (PD 442) · ARTICLE 100</div><h3 id="l100title">Non-diminution of benefits</h3><p id="l100text">Nothing in this Code shall be construed to eliminate or in any way diminish supplements, or other employee benefits being enjoyed at the time of promulgation of this Code.</p><a href="https://lawphil.net/statutes/presdecd/pd1974/pd_442_1974.html" target="_blank" rel="noopener">LawPhil · full text ↗</a></article>
+  </div>
+ </section>
+ <section class="card" style="margin-top:16px">
+  <h2 id="workflowTitle">Illustrated LEX CORE method</h2>
+  <div class="grid">
+   <div><span class="pill">01 · QUESTION</span><p id="w1">Formulate a question or need.</p></div>
+   <div><span class="pill">02 · SOURCE</span><p id="w2">Identify the official text and relevant article.</p></div>
+   <div><span class="pill">03 · CONTROL</span><p id="w3">Check the version, effectivity and context.</p></div>
+   <div><span class="pill">04 · TRACE</span><p id="w4">Keep the reference and state the limits of the analysis.</p></div>
+  </div>
+ </section>
+ <footer>
+  <p id="disclaimer"><strong>Limitations:</strong> educational demonstration, no connection to a legal search engine, no complete embedded legal database and no legal advice. Summaries are indicative. Always verify the applicable version at the Official Gazette or LawPhil.</p>
+  <p>VERBUM Tech Solution · LEX CORE · Philippines demo · <span id="expFooter">Expiry: set when delivered</span></p>
+ </footer>
+</main>
+</div>
+<div id="expired"><div class="expbox"><div class="sig" style="margin:0 auto 14px">L</div><h2 id="expiredTitle">Demonstration period ended</h2><p id="expiredText">This demonstration is no longer available. Contact VERBUM Tech Solution to request authorized access to an updated version.</p><small>LEX CORE · VTS</small></div></div>
+<script>
+(()=>{const E="PH_EXPIRY_ISO",D=new Date(E),now=new Date(),days=Math.max(0,Math.ceil((D-now)/864e5)),expStr=D.toLocaleDateString("en-PH",{day:"numeric",month:"long",year:"numeric"}),L={en:{trialTitle:"Limited demonstration access",trialText:"Evaluation copy · expires "+expStr,trialCount:days+" days remaining at most",expFooter:"Expires: "+expStr,introTitle:"An example of traceable legal research",introText:"Ask a question in everyday language. This demonstration connects it to Philippine legal references and their official sources. It does not replace full legal research or advice from a qualified professional.",searchTitle:"Guided search",searchHelp:"Try: “due process”, “security of tenure” or “wages”.",placeholder:"Enter a question or topic",go:"Search",constitutionTitle:"1987 Constitution of the Philippines",constTitle1:"Due process and equal protection",constText1:"No person shall be deprived of life, liberty, or property without due process of law, nor shall any person be denied the equal protection of the laws.",constTitle2:"Protection to labor",constText2:"The State shall afford full protection to labor, local and overseas, organized and unorganized, and promote full employment and equality of employment opportunities for all.",laborTitle:"Labor Code (PD 442) · demonstration references",l3title:"Declaration of policy",l3text:"The State shall afford protection to labor, promote full employment, ensure equal work opportunities regardless of sex, race or creed and regulate the relations between workers and employers.",l279title:"Security of tenure",l279text:"An employment relationship having been entered into, the employer may terminate the same for a just cause or upon authorization of law.",l100title:"Non-diminution of benefits",l100text:"Nothing in this Code shall be construed to eliminate or in any way diminish supplements, or other employee benefits being enjoyed at the time of promulgation of this Code.",workflowTitle:"Illustrated LEX CORE method",w1:"Formulate a question or need.",w2:"Identify the official text and relevant article.",w3:"Check the version, effectivity and context.",w4:"Keep the reference and state the limits of the analysis.",disclaimer:"Limitations: educational demonstration, no connection to a legal search engine, no complete embedded legal database and no legal advice. Summaries are indicative. Always verify the applicable version at the Official Gazette or LawPhil.",expiredTitle:"Demonstration period ended",expiredText:"This demonstration is no longer available. Contact VERBUM Tech Solution to request authorized access to an updated version.",noMatch:"No match found in the demonstration index.",noMatchHint:"Try due process, labor, tenure or wages."}};
+const $=id=>document.getElementById(id);
+function setLang(k){let x=L[k]||L.en;Object.keys(x).forEach(id=>{let el=$(id);if(el){if(id==="placeholder")el.placeholder=x[id];else el.textContent=x[id]}});document.documentElement.lang=k}
+const data=[
+{keys:["due","process","liberty","property","equal","constitution","rights"],code:"CONST 1987 · ART. III, SEC. 1",title:"Due process and equal protection",desc:"No person shall be deprived of life, liberty, or property without due process of law, nor denied the equal protection of the laws.",url:"https://www.officialgazette.gov.ph/constitutions/1987-constitution/",src:"Official Gazette"},
+{keys:["labor","labour","employment","workers","policy","jobs"],code:"LABOR CODE · ART. 3",title:"Declaration of policy",desc:"The State affords protection to labor, promotes full employment and equal work opportunities regardless of sex, race or creed.",url:"https://lawphil.net/statutes/presdecd/pd1974/pd_442_1974.html",src:"LawPhil"},
+{keys:["tenure","termination","dismissal","cause","fire"],code:"LABOR CODE · ART. 279",title:"Security of tenure",desc:"Employment may be terminated only for a just cause or upon authorization of law.",url:"https://lawphil.net/statutes/presdecd/pd1974/pd_442_1974.html",src:"LawPhil"},
+{keys:["wages","benefits","diminution","salary","pay"],code:"LABOR CODE · ART. 100",title:"Non-diminution of benefits",desc:"Supplements and other employee benefits already enjoyed cannot be eliminated or diminished.",url:"https://lawphil.net/statutes/presdecd/pd1974/pd_442_1974.html",src:"LawPhil"}];
+function search(){let q=$("q").value.toLowerCase().trim(),found=data.filter(x=>x.keys.some(w=>q.includes(w)));if(!q)found=[];let box=$("results");box.innerHTML="";if(!found.length){box.innerHTML='<div class="result"><strong>'+L.en.noMatch+'</strong><p class="muted">'+L.en.noMatchHint+'</p></div>';return}found.forEach(x=>{let d=document.createElement("div");d.className="result";d.innerHTML='<div class="ref">'+x.code+'</div><h3>'+x.title+'</h3><p>'+x.desc+'</p><a target="_blank" rel="noopener" href="'+x.url+'">'+x.src+' ↗</a>';box.appendChild(d)})}
+$("go").addEventListener("click",search);$("q").addEventListener("keydown",e=>{if(e.key==="Enter")search()});setLang("en");
+if(now>D){$("app").setAttribute("aria-hidden","true");$("expired").style.display="grid"}else{$("app").setAttribute("aria-hidden","false")}
+})();
+</script>
+</body></html>
